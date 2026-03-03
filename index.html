@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Just for you</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background: linear-gradient(135deg, #ffd6e8, #ffeaf3);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.container{
+  width:90%;
+  max-width:380px;
+  padding:35px 25px;
+  background: rgba(255,255,255,0.35);
+  backdrop-filter: blur(14px);
+  border-radius:28px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.15);
+}
+
+button{
+  width:100%;
+  padding:18px;
+  font-size:22px;
+  border:none;
+  border-radius:40px;
+  background:#ff6fa5;
+  color:white;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+button:active{
+  transform:scale(0.96);
+  background:#ff4f91;
+}
+
+.heart{
+  position:absolute;
+  font-size:26px;
+  animation:boom 1.2s ease-out forwards;
+}
+
+@keyframes boom{
+  from{ transform:scale(0); opacity:1; }
+  to{
+    transform:translate(var(--x),var(--y)) scale(1.4);
+    opacity:0;
+  }
+}
+
+.hidden{ display:none; }
+
+img, video{
+  width:100%;
+  max-width:420px;
+  border-radius:20px;
+  animation:fade 1s ease forwards;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:scale(0.95);}
+  to{opacity:1; transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="box">
+  <button id="btn">KLICK ME!</button>
+</div>
+
+<img src="slika.jpg" id="img" class="hidden">
+<video src="video.mp4" id="vid" class="hidden" controls playsinline></video>
+
+<script>
+const btn = document.getElementById("btn");
+const box = document.getElementById("box");
+const img = document.getElementById("img");
+const vid = document.getElementById("vid");
+
+btn.onclick = () => {
+
+  for(let i=0;i<25;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left="50%";
+    h.style.top="50%";
+    h.style.setProperty("--x",`${(Math.random()-0.5)*300}px`);
+    h.style.setProperty("--y",`${(Math.random()-0.5)*300}px`);
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),1200);
+  }
+
+  box.classList.add("hidden");
+
+  setTimeout(()=>{ img.classList.remove("hidden"); },400);
+
+  setTimeout(()=>{
+    img.classList.add("hidden");
+    vid.classList.remove("hidden");
+    vid.play();
+  },3500);
+}
+</script>
+
+</body>
+</html>
